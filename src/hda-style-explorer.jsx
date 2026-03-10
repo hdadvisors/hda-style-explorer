@@ -56,15 +56,15 @@ const STYLE_LABELS = {
 
 const SAMPLE_TEXT = {
   title: "Housing Needs Assessment",
-  subtitle: "City of Richmond, Virginia — 2026 Update",
-  h1: "3. Market Overview",
-  h2: "3.2 Rental Affordability Trends",
-  h3: "3.2.4 Cost Burden by Income Level",
-  body: "Between 2019 and 2024, Richmond's median rent increased by approximately 34%, outpacing wage growth across most income brackets. The greatest impact has been felt by households earning less than 50% of area median income (AMI), where the share of cost-burdened renters now exceeds 70%. These trends have intensified demand for project-based vouchers and gap financing for new affordable developments.",
-  body2: "Figure 3 below illustrates cost burden rates by AMI bracket from 2019 to 2024. Households earning below 30% AMI experienced the steepest increase, rising from 62% to 78% over the five-year period. Even moderate-income households (80–100% AMI) saw notable increases in cost burden, suggesting that affordability pressures have broadened well beyond the lowest income tiers.",
+  subtitle: "Regional Analysis — 2026 Update",
+  h1: "3. Rental Market Conditions",
+  h2: "3.2 Supply and Affordability Gap",
+  h3: "3.2.1 Gap by Income Level",
+  body: "The region's rental market has tightened considerably in recent years. With roughly 42,000 renter households across all income levels, the overall vacancy rate has dropped to 4.1%, well below the 7% threshold typically associated with a balanced market. Median gross rent now stands at approximately $1,280 per month, reflecting a 28% increase over the past five years that has far outpaced wage growth for low- and moderate-income workers.",
+  body2: "As shown in Figure 3, the rental housing gap is concentrated among the lowest-income households. An estimated 5,608 renter households earning 30% AMI or below lack access to an affordable unit, making this the most underserved segment of the market. The gap narrows at higher income levels — 2,257 units for households at 31–50% AMI and 444 units at 51–80% AMI — while households earning above 80% AMI benefit from a substantial surplus of affordable options.",
   figLabel: "Figure 3.",
-  figCaption: "Share of cost-burdened renter households by AMI bracket, 2019–2024. Source: American Community Survey 5-Year Estimates.",
-  footnote: "1. Cost burden is defined as paying more than 30% of gross household income toward housing costs, including rent and utilities.",
+  figCaption: "Rental housing gap by AMI.",
+  footnote: "1. The housing gap is the difference between the number of renter households in an income bracket and the number of units affordable and available to them. A negative value indicates a shortage.",
 };
 
 const BASE_PRESET = {
@@ -307,21 +307,17 @@ function Preview({ styles }) {
       <p style={{ ...getStyle("body"), marginBottom: 18 }}>{SAMPLE_TEXT.body2}</p>
 
       <div style={{ margin: "14px 0 10px" }}>
-        <div
+        <img
+          src={`${import.meta.env.BASE_URL}fig-sample.png`}
+          alt="Rental housing gap by AMI"
           style={{
             width: "100%",
-            aspectRatio: "1.618 / 1",
-            background: "#f9f9f9",
-            border: "1px solid #e8e8e8",
+            height: "auto",
             borderRadius: 3,
             marginBottom: 8,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            display: "block",
           }}
-        >
-          <span style={{ color: "#bfb099", fontSize: 12, fontFamily: "'Lato', sans-serif" }}>[chart placeholder]</span>
-        </div>
+        />
         <p style={getStyle("figLabel")}>
           <span>{SAMPLE_TEXT.figLabel}</span>{" "}
           <span style={{ ...getStyle("figCaption"), display: "inline" }}>{SAMPLE_TEXT.figCaption}</span>
@@ -513,10 +509,15 @@ export default function App() {
         }}
       >
         <div style={{ padding: "16px 12px 12px", borderBottom: "1px solid #e8e8e8" }}>
-          <h1 style={{ fontSize: 15, fontWeight: 700, color: "#445ca9", margin: 0, fontFamily: "'Roboto Slab', serif" }}>
-            HDAdvisors
-          </h1>
-          <p style={{ fontSize: 11, color: "#aaaaa9", margin: "2px 0 12px" }}>Typography Style Explorer</p>
+          <img
+            src={`${import.meta.env.BASE_URL}hda-logo-rgb-150_primary.png`}
+            alt="HDAdvisors"
+            style={{ width: 250, height: "auto", display: "block" }}
+          />
+          <p style={{ fontSize: 20, color: "#aaaaa9", margin: "2px 0 4px", fontFamily: "'Lato', sans-serif" }}>Typography Style Explorer</p>
+          <p style={{ fontSize: 11, color: "#746f6e", margin: "0 0 12px", fontFamily: "'Lato', sans-serif" }}>
+            Last updated: March 10, 2026
+          </p>
 
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
             <button
@@ -672,7 +673,7 @@ export default function App() {
               cursor: "pointer",
             }}
           >
-            {showExport ? "Hide" : "Show"} Spec Summary
+            {showExport ? "Hide" : "View"} Style Settings
           </button>
           {showExport && <ExportTable styles={styles} />}
         </div>

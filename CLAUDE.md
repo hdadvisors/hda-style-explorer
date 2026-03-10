@@ -4,17 +4,42 @@
 
 An interactive React app for HDAdvisors (a small affordable housing consulting firm) to experiment with and finalize branded text styles for use across Google Docs, Word templates, and other written materials. The app lets users adjust font, weight, size, line height, and color for 9 style classes, preview them on a simulated US Letter page with realistic housing content, and save/load named presets.
 
-## Current state
+## Project structure
 
-The app is a single React component (`typography-explorer.jsx`) built as a Claude.ai artifact. It needs to be wrapped in a Vite project and deployed to GitHub Pages.
+```
+hda-style-explorer/
+├── src/
+│   ├── main.jsx                  # React entry point (renders <App /> into #root)
+│   └── hda-style-explorer.jsx    # Single-file React component (all app logic)
+├── index.html                    # Vite HTML entry point
+├── vite.config.js                # base: '/hda-style-explorer/'
+├── package.json
+└── .github/workflows/deploy.yml  # Auto-deploys to GitHub Pages on push to main
+```
 
 ## How it's built
 
-- **Single-file React component** with a default export (`App`)
+- **Vite + React** — no TypeScript, no router, no state management library
+- **Single-file component** (`src/hda-style-explorer.jsx`) with a default export (`App`)
 - Uses `useState`, `useEffect`, `useCallback`, `useRef` from React
 - No external UI libraries — all styling is inline `style` objects
 - Loads Google Fonts (Roboto Slab, Lato) dynamically via a `<link>` tag in a `useEffect`
-- No router, no state management library, no build-time CSS
+
+## Development
+
+```bash
+npm install    # install dependencies
+npm run dev    # local dev server
+npm run build  # production build to dist/
+```
+
+## Deployment
+
+Deployed automatically to GitHub Pages via GitHub Actions on every push to `main`.
+
+**Live URL:** https://hdadvisors.github.io/hda-style-explorer/
+
+The workflow (`.github/workflows/deploy.yml`) builds with Vite and deploys via `actions/deploy-pages`. The `base` in `vite.config.js` is set to `/hda-style-explorer/` to match the repo name.
 
 ## Brand context
 
@@ -29,10 +54,6 @@ Title, Subtitle, Heading 1, Heading 2, Heading 3, Body, Figure/Table Label, Figu
 - **Preset system**: "Base" is the built-in default. Users can save the current settings as named custom presets and delete them individually.
 - **Live preview**: Right panel shows a simulated US Letter page (816px wide, 96px side padding) with sample housing-related content.
 - **Spec summary**: Expandable table at the bottom of the controls panel with a copy-to-clipboard function (uses `document.execCommand("copy")` with a textarea fallback).
-
-## Deployment goal
-
-Publish to GitHub Pages so the team has a permanent shareable URL. Use Vite as the build tool. The `vite.config.js` needs `base` set to the repo name for correct asset paths on Pages (e.g., `base: '/hda-typography/'`). Use `gh-pages` npm package for deployment.
 
 ## Things to preserve when making changes
 
